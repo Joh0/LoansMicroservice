@@ -1,0 +1,14 @@
+spring:
+  config:
+    activate:
+      on-profile: "prod"
+build:
+  version: 2.0
+loans:
+  message: "Welcome to EazyBank loans related prod APIs"
+  contactDetails:
+    name: "Sally - Product Owner"
+    email: "sally@eazybank.com"
+  onCallSupport:
+    - (456) 222-1111
+    - (321) 234-5555

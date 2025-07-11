@@ -1,0 +1,14 @@
+spring:
+  config:
+    activate:
+      on-profile: "qa"
+build:
+  version: 2.0
+loans:
+  message: "Welcome to EazyBank loans related QA APIs"
+  contactDetails:
+    name: "Tom - QA Lead"
+    email: "tom@eazybank.com"
+  onCallSupport:
+    - (553) 309-4721
+    - (388) 456-8285
