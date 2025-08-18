@@ -32,7 +32,7 @@ import org.springframework.web.bind.annotation.*;
 )
 public class LoansController {
 
-    private ILoansService iLoansService;
+    private final ILoansService iLoansService;
 
     @Autowired
     private LoansContactInfoDto loansContactInfoDto;
@@ -62,7 +62,7 @@ public class LoansController {
     })
     @PostMapping("/create")
     public ResponseEntity<ResponseDto> createLoan(@RequestParam
-                                                  @Pattern(regexp = "(^$|[0-9]{10}])", message = "mobileNumber should be 10 digits") String mobileNumber){
+                                                  @Pattern(regexp = "(^$|[0-9]{10})", message = "mobileNumber should be 10 digits") String mobileNumber){
         iLoansService.createLoan(mobileNumber);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -88,7 +88,7 @@ public class LoansController {
     })
     @GetMapping("/fetch")
     public ResponseEntity<LoanDto> fetchLoan(@RequestParam
-                                             @Pattern(regexp = "(^$|[0-9]{10}])", message = "mobileNumber should be 10 digits") String mobileNumber){
+                                             @Pattern(regexp = "(^$|[0-9]{10})", message = "mobileNumber should be 10 digits") String mobileNumber){
         LoanDto loanDto = iLoansService.fetchLoan(mobileNumber);
         return ResponseEntity
                 .status(HttpStatus.OK)
@@ -156,7 +156,7 @@ public class LoansController {
     })
     @DeleteMapping("/delete")
     public ResponseEntity<ResponseDto> deleteLoan(@RequestParam
-                                                      @Pattern(regexp = "(^$|[0-9]{10}])", message = "mobileNumber should be 10 digits")
+                                                      @Pattern(regexp = "(^$|[0-9]{10})", message = "mobileNumber should be 10 digits")
                                                       String mobileNumber){
         boolean isDeleted = iLoansService.deleteLoan(mobileNumber);
         if(isDeleted) {

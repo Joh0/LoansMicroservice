@@ -5,7 +5,7 @@ import lombok.*;
 
 @Entity
 @Getter @Setter @ToString(callSuper = true) @AllArgsConstructor @NoArgsConstructor
-@Table(name = "loans")
+@Table(name = "loans") //This loan is the same as the variable in schema.sql
 public class Loan extends BaseEntity{
 
     @Id
