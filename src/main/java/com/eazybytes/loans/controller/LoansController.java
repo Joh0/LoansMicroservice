@@ -94,8 +94,10 @@ public class LoansController {
     public ResponseEntity<LoanDto> fetchLoan(@RequestHeader("eazybank-correlation-id") String correlationId,
                                                 @RequestParam
                                              @Pattern(regexp = "(^$|[0-9]{10})", message = "mobileNumber should be 10 digits") String mobileNumber){
-        logger.debug("eazybank-correlation-id found: {}", correlationId);
+        //logger.debug("eazybank-correlation-id found: {}", correlationId);
+        logger.debug("fetchCustomerDetails method start");
         LoanDto loanDto = iLoansService.fetchLoan(mobileNumber);
+        logger.debug("fetchCustomerDetails method end");
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(loanDto);
