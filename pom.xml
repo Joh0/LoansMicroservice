@@ -125,7 +125,7 @@
 				<version>3.4.6</version>
 				<configuration>
 					<to>
-						<image>joh00/${project.artifactId}:s11</image>
+						<image>joh00/${project.artifactId}:s12</image>
 					</to>
 				</configuration>
 			</plugin>
@@ -134,7 +134,7 @@
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
 					<image>
-						<name>joh00/${project.artifactId}:s11</name>
+						<name>joh00/${project.artifactId}:s12</name>
 					</image>
 					<excludes>
 						<exclude>
